@@ -30,6 +30,7 @@ class MealItem(models.Model):
         IMAGE = "image", "Image"
         MANUAL = "manual", "Manual"
         SCALE = "scale", "Scale"
+        ESP32 = "esp32", "ESP32"
 
     meal = models.ForeignKey(Meal, on_delete=models.CASCADE, related_name="items")
     food = models.ForeignKey("nutrition.Food", null=True, blank=True, on_delete=models.PROTECT, related_name="meal_items")

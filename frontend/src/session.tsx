@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { useNavigate } from "react-router-dom";
 import { api, clearTokens, saveTokens } from "./api";
 
-export type User = { id: number; email: string; name: string };
+export type User = { id: number; email: string; name: string; customer_id?: string };
 
 type SessionValue = {
   user: User | null;

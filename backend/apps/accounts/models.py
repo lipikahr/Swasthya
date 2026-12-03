@@ -1,6 +1,12 @@
+import uuid
+
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.db import models
+
+
+def generate_customer_id() -> str:
+    return f"SW-{uuid.uuid4().hex[:10].upper()}"
 
 
 class UserManager(BaseUserManager):
@@ -30,6 +36,7 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     email = models.EmailField(unique=True)
     name = models.CharField(max_length=150)
+    customer_id = models.CharField(max_length=64, unique=True, null=True, blank=True, db_index=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -39,6 +46,11 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["name"]
+
+    def save(self, *args, **kwargs):
+        if not self.customer_id:
+            self.customer_id = generate_customer_id()
+        super().save(*args, **kwargs)
 
     def __str__(self) -> str:
         return self.email

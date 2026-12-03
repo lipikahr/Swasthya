@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "apps.conversations",
     "apps.agent",
     "apps.kitchen",
+    "apps.esp32",
 ]
 
 MIDDLEWARE = [
@@ -82,7 +83,12 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # Database: PostgreSQL is the project database. DATABASE_URL looks like
 # postgres://user:password@host:5432/dbname
-DATABASES = {"default": env.db("DATABASE_URL")}
+_db_config = env.db("DATABASE_URL")
+if _db_config.get("ENGINE") == "django.db.backends.sqlite3":
+    _db_name = _db_config.get("NAME")
+    if _db_name and not os.path.isabs(_db_name) and _db_name != ":memory:":
+        _db_config["NAME"] = str(BASE_DIR / _db_name)
+DATABASES = {"default": _db_config}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Email is the login identity, so we use our own User model (apps.accounts).
@@ -137,11 +143,13 @@ SIMPLE_JWT = {
 # Optional text-agent providers. OpenRouter is used when OPENROUTER_API_KEY is set;
 # otherwise Gemini when GEMINI_API_KEY is set; otherwise the rules provider.
 OPENROUTER_API_KEY = env("OPENROUTER_API_KEY", default="")
+OPENROUTER_BACKUP_KEYS = env("OPENROUTER_BACKUP_KEYS", default="")
 OPENROUTER_BASE_URL = env("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
 OPENROUTER_MODEL = env("OPENROUTER_MODEL", default="openai/gpt-4o-mini")
 OPENROUTER_HTTP_REFERER = env("OPENROUTER_HTTP_REFERER", default="http://127.0.0.1:5173")
 OPENROUTER_APP_TITLE = env("OPENROUTER_APP_TITLE", default="Swasthya")
 GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
+GEMINI_BACKUP_KEYS = env("GEMINI_BACKUP_KEYS", default="")
 GEMINI_MODEL = env("GEMINI_MODEL", default="models/gemini-3.8-flash")
 # Daily calorie goal is met when intake is within this fraction of the active calorie target.
 GOAL_CALORIE_TOLERANCE = env("GOAL_CALORIE_TOLERANCE", default="0.05")

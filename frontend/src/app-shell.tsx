@@ -2,7 +2,7 @@ import { useEffect, useState, type ComponentType } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { api } from "./api";
 import { applyAppearance } from "./appearance";
-import { BookIcon, ChartIcon, ChatIcon, GearIcon, HomeIcon, ListIcon, LogoutIcon, PlusIcon } from "./icons";
+import { BookIcon, ChartIcon, ChatIcon, GearIcon, HomeIcon, ListIcon, LogoutIcon, PlusIcon, ScaleIcon } from "./icons";
 import { Logo } from "./logo";
 import { useSession } from "./session";
 
@@ -10,6 +10,7 @@ const NAV: ReadonlyArray<{ to: string; label: string; Icon: ComponentType<{ size
   { to: "/today", label: "Today", Icon: HomeIcon },
   { to: "/plan", label: "Plan", Icon: ListIcon },
   { to: "/coach", label: "Coach", Icon: ChatIcon },
+  { to: "/scale", label: "Smart Scale", Icon: ScaleIcon },
   { to: "/diary", label: "Diary", Icon: BookIcon },
   { to: "/progress", label: "Progress", Icon: ChartIcon },
   { to: "/settings", label: "Settings", Icon: GearIcon },

@@ -20,6 +20,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv*/
 venv/
 env/
 ENV/
@@ -113,3 +114,11 @@ Logo_temp.png
 backend/scripts/
 backend/*.tmp.txt
 design-reference/
+
+
+# vision scale
+vision-scale-module/.venv-vision/
+vision-scale-module/*.jpg
+vision-scale-module/*.jpeg
+vision-scale-module/*.png
+backend/last_esp32_capture.jpg

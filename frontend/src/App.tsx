@@ -14,6 +14,7 @@ import { LandingPage } from "./landing-page";
 import { SiteFooter } from "./site-footer";
 import { SiteNav } from "./site-nav";
 import { TodayPage } from "./today-page";
+import { ScalePage } from "./scale-page";
 
 function SiteFrame() {
   const { pathname } = useLocation();
@@ -52,6 +53,7 @@ export default function App() {
             <Route path="/today" element={<TodayPage />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/coach" element={<LogMealPage />} />
+            <Route path="/scale" element={<ScalePage />} />
             <Route path="/diary" element={<DiaryPage />} />
             <Route path="/progress" element={<NutritionDashboard />} />
             <Route path="/settings" element={<SettingsPage />} />

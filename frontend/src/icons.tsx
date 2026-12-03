@@ -168,6 +168,15 @@ export const LeafIcon = (p: IconProps) => (
     <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19c2-4 4-6.5 8-8.5" />
   </Base>
 );
+export const ScaleIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+    <path d="M7 21h10" />
+    <path d="M12 3v18" />
+    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+  </Base>
+);
 export const GlobeIcon = (p: IconProps) => (
   <Base {...p}>
     <circle cx="12" cy="12" r="8.5" />

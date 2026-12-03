@@ -17,6 +17,7 @@ urlpatterns = [
     path("api/streaks/", include("apps.progress.streak_urls")),
     path("api/conversations/", include("apps.conversations.urls")),
     path("api/agent/", include("apps.agent.urls")),
+    path("api/esp32/", include("apps.esp32.urls")),
     path("api/", include("apps.kitchen.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
